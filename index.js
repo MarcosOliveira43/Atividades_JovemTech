@@ -40,20 +40,20 @@ alunos.forEach(function (aluno) {
     !Number.isFinite(aluno.nota2) ||
     aluno.nota1 < 0 ||
     aluno.nota1 > 10 ||
-    aluno.nota1 < 0 ||
+    aluno.nota2 < 0 ||
     aluno.nota2 > 10
   ) {
     console.log("Notas inválidas para: " + aluno.nome);
     return;
   }
 
-  const madia = calcularMedia(aluno.nota1, aluno.nota2);
-  const situacao = verificarSituacao(madia);
+  const media = calcularMedia(aluno.nota1, aluno.nota2);
+  const situacao = verificarSituacao(media);
 
   console.log("----------------------");
   console.log("Aluno: " + aluno.nome);
   console.log("Nota 1: " + aluno.nota1);
   console.log("Nota 2: " + aluno.nota2);
-  console.log("Média: " + madia);
+  console.log("Média: " + media);
   console.log("Situação: " + situacao);
 });
