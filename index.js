@@ -1,59 +1,64 @@
-const alunos = [
-  {
-    nome: "João",
-    nota1: 8,
-    nota2: 9,
-  },
-  {
-    nome: "Maria",
-    nota1: 7,
-    nota2: 8,
-  },
-  {
-    nome: "Pedro",
-    nota1: 5,
-    nota2: 6,
-  },
-];
-
-// Função para calcular a média das notas
-function calcularMedia(nota1, nota2) {
-  return (nota1 + nota2) / 2;
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+class Aluno {
+    nome;
+    curso;
+    notas = [];
+    constructor(nome, curso, notas) {
+        this.nome = nome;
+        this.curso = curso;
+        this.definirNotas(notas);
+    }
+    definirNotas(novasNotas) {
+        if (novasNotas.length === 0) {
+            console.log("Erro: A lista de notas não pode ser vazia para " + this.nome);
+            return;
+        }
+        for (let i = 0; i < novasNotas.length; i++) {
+            const nota = novasNotas[i];
+            if (typeof nota !== "number" ||
+                !Number.isFinite(nota) ||
+                nota < 0 ||
+                nota > 10) {
+                console.log("Nota inválida para: " + this.nome);
+                return;
+            }
+        }
+        this.notas = novasNotas;
+    }
+    calcularMedia() {
+        if (this.notas.length === 0) {
+            return 0;
+        }
+        let soma = 0;
+        this.notas.forEach(function (nota) {
+            soma = soma + nota;
+        });
+        return soma / this.notas.length;
+    }
+    verificarSituacao() {
+        const media = this.calcularMedia();
+        if (media >= 7) {
+            return "Aprovado";
+        }
+        else {
+            return "Reprovado";
+        }
+    }
+    exibirResultado() {
+        const media = this.calcularMedia();
+        const situacao = this.verificarSituacao();
+        console.log("----------------------");
+        console.log("Aluno: " + this.nome);
+        console.log("Curso: " + this.curso);
+        console.log("Média: " + media);
+        console.log("Situação: " + situacao);
+    }
 }
-
-// Função para verificar a situação do aluno
-function verificarSituacao(media) {
-  if (media >= 7) {
-    return "Aprovado";
-  } else {
-    return "Reprovado";
-  }
-}
-
-// Percorrer os alunos
-alunos.forEach(function (aluno) {
-  //Validar as notas
-  if (
-    typeof aluno.nota1 !== "number" ||
-    typeof aluno.nota2 !== "number" ||
-    !Number.isFinite(aluno.nota1) ||
-    !Number.isFinite(aluno.nota2) ||
-    aluno.nota1 < 0 ||
-    aluno.nota1 > 10 ||
-    aluno.nota2 < 0 ||
-    aluno.nota2 > 10
-  ) {
-    console.log("Notas inválidas para: " + aluno.nome);
-    return;
-  }
-
-  const media = calcularMedia(aluno.nota1, aluno.nota2);
-  const situacao = verificarSituacao(media);
-
-  console.log("----------------------");
-  console.log("Aluno: " + aluno.nome);
-  console.log("Nota 1: " + aluno.nota1);
-  console.log("Nota 2: " + aluno.nota2);
-  console.log("Média: " + media);
-  console.log("Situação: " + situacao);
-});
+const aluno1 = new Aluno("João", "Desenvolvimento de Sistemas", [8, 9]);
+const aluno2 = new Aluno("Pedro", "Análise de Dados", [5, 6]);
+// Testando a proteção da validação:
+aluno2.definirNotas([15, 8]);
+aluno1.exibirResultado();
+aluno2.exibirResultado();
+//# sourceMappingURL=index.js.map
